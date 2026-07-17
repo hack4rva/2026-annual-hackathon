@@ -182,6 +182,10 @@ The I-95 corridor was routed through the heart of Jackson Ward in the 1950s, dis
 
 This is not context. It is the central design constraint. The FixMyStreet research demonstrated that without intentional structural power for underrepresented communities, civic technology platforms redirect resources toward already-privileged populations.[^30] Any civic innovation system built in Richmond that does not address this dynamic is not merely incomplete — it is actively harmful.
 
+### Successor operating model
+
+The theory below describes the post-hackathon conditions required to raise P(implementation). The concrete institutional cadence that builds on this theory — treating the hackathon as Version 1 and organizing ongoing work as a civic knowledge base maintained by working groups — is specified in [`claude-community-richmond-strategic-blueprint.md`](claude-community-richmond-strategic-blueprint.md): First Assembly → Investigation Sprint → Claude Conversations → Impact Lab, with monthly working groups and assemblies as the governance mechanism for attention.
+
 ### The Post-Hackathon System
 
 The system proposed for Richmond has three components, each designed to address a specific failure mode:

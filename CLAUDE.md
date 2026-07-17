@@ -6,7 +6,7 @@ This repository is the **central hub for exploring and refining hackathon ideas*
 
 - **`ideas/`** — Per-pillar directories containing idea reviews, gap analyses, new ideas, rubric grades, demo transcripts, and videos. Each project has its own subdirectory.
 - **`outreach/`** — SME follow-up emails (`emails/`) with links to detailed research and question pages (`questions/`).
-- **`research/`** — Cross-cutting research that spans multiple pillars (not pillar-specific).
+- **`research/`** — Cross-cutting research that spans multiple pillars (not pillar-specific), including the Claude Community Richmond strategic blueprint.
 - **`skills/`** — Idea generation and review pipeline skills (Innovation Lifecycle, Ralph Loop, Pillar Pipeline, JTBD Research, Prior Art, Outreach).
 - **`RUBRIC.md`** — Judging rubric and award weights.
 - **`PILLARS.md`** — The seven MAP pillars and their problem statements.

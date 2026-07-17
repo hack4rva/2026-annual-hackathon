@@ -1,6 +1,6 @@
 # Cross-Cutting Research Index
 
-**For AI agents:** These five files span all pillars. They cover civic innovation theory, CATS system design, and research tooling. Read the table below before opening any file — only open a file if its "when to read" column matches your current task.
+**For AI agents:** These files span all pillars. They cover civic innovation theory, CATS system design, Claude Community Richmond strategy, and research tooling. Read the table below before opening any file — only open a file if its "when to read" column matches your current task.
 
 ---
 
@@ -8,6 +8,7 @@
 
 | File | What it covers | When to read |
 |------|----------------|-------------|
+| [`claude-community-richmond-strategic-blueprint.md`](claude-community-richmond-strategic-blueprint.md) | Operating model for Claude Community Richmond: First Assembly → Investigation Sprint → Claude Conversations → Impact Lab; working-group governance; naming, positioning, sponsorship, partnerships | Before planning community events, working groups, or the post-hackathon civic AI institution |
 | [`cats-technology-architecture-and-prior-art.md`](cats-technology-architecture-and-prior-art.md) | City Activity Transparency Systems (CATS): system design, ETL vs. event-driven architectures, prior art (311, GIS, Legistar, fleet telemetry), data model considerations | Before designing or evaluating any civic transparency platform — especially fleet, infrastructure, or service-tracking ideas |
 | [`cats-institutional-framework-and-design.md`](cats-institutional-framework-and-design.md) | Institutional structure, governance models, ownership, and City-side adoption pathways for CATS | Before scoping what department would own a civic data platform and how it would survive past prototype |
 | [`civic-innovation-value-chain-theory.md`](civic-innovation-value-chain-theory.md) | Theory of change: how latent community capability becomes public value; mobilization model; why civic innovation usually fails | For framing problems, evaluating ideas against their theory of change, or judging innovation potential |

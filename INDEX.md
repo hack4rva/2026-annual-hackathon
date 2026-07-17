@@ -34,6 +34,7 @@ Root files: `RUBRIC.md` (judging), `LIFECYCLE_RUBRIC.md` (lifecycle completeness
 | What background research backed that email? | `outreach/questions/<pillar>/<contact-slug>.md` |
 | How does the lifecycle evaluation pipeline work? | `skills/INNOVATION_LIFECYCLE/SKILL.md` |
 | What is the survivability rubric? | `ideas/IMPLEMENTATION_REALITY_RUBRIC.md` |
+| What is the Claude Community Richmond strategy / flywheel? | `research/claude-community-richmond-strategic-blueprint.md` |
 
 ---
 
@@ -74,7 +75,8 @@ _research-answers/                Parallel AI research answers (varies by pillar
 
 See [`research/INDEX.md`](research/INDEX.md) for descriptions and when-to-read guidance.
 
-Five cross-cutting theory and methodology files:
+Cross-cutting theory and methodology files:
+- `claude-community-richmond-strategic-blueprint.md` — Claude Community Richmond operating model (First Assembly → Impact Lab; working-group governance)
 - `cats-technology-architecture-and-prior-art.md`
 - `cats-institutional-framework-and-design.md`
 - `civic-innovation-value-chain-theory.md`

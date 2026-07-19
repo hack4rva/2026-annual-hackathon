@@ -60,6 +60,12 @@ Browse `outreach/` for follow-up communications with subject matter experts:
 - **`outreach/emails/`** — Short, sendable email drafts organized by pillar
 - **`outreach/questions/`** — Detailed research findings and question pages linked from the emails
 
+## Output Reviews
+
+See [`output-reviews/SEVEN_PILLAR_OUTPUT_REVIEW_PLAN.md`](output-reviews/SEVEN_PILLAR_OUTPUT_REVIEW_PLAN.md) for the plan to convene a one-hour SME Output Review per pillar (invite lists, focus outputs, agenda, verification flags). No review meetings have been scheduled or held yet; post-meeting notes will land under `output-reviews/<pillar-slug>/`.
+
+Contacts for those meetings: [`POST_HACKATHON_CONTACTS.md`](POST_HACKATHON_CONTACTS.md).
+
 ---
 
 ## Directory Structure
@@ -67,11 +73,13 @@ Browse `outreach/` for follow-up communications with subject matter experts:
 ```
 ideas/                  Per-pillar idea reviews, transcripts, demos
 outreach/               SME outreach emails and question pages
+output-reviews/         SME Output Review plan and meeting notes
 skills/                 Idea generation and review pipeline
 RUBRIC.md               Judging rubric and award weights
 PILLARS.md              The seven MAP pillars and problem statements
 LIFECYCLE_RUBRIC.md     Innovation lifecycle scoring
 CONTACTS.md             SME contact list
+POST_HACKATHON_CONTACTS.md  Per-pillar post-hackathon meeting contacts
 JUDGE_SHEET.md          Judge scoring template
 ```
 

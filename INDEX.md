@@ -9,11 +9,12 @@
 ```
 ideas/          Per-pillar lifecycle reviews, idea rankings, and survivability scores
 outreach/       SME outreach — emails/ for sendable drafts, questions/ for detailed research
+output-reviews/ Post-hackathon SME Output Review plan and (future) meeting notes
 research/       Cross-cutting theory and methodology (not pillar-specific)
 skills/         Pipeline skills for running the lifecycle review and outreach workflow
 ```
 
-Root files: `RUBRIC.md` (judging), `LIFECYCLE_RUBRIC.md` (lifecycle completeness), `PILLARS.md` (MAP pillars), `CONTACTS.md`, `JUDGE_SHEET.md`
+Root files: `RUBRIC.md` (judging), `LIFECYCLE_RUBRIC.md` (lifecycle completeness), `PILLARS.md` (MAP pillars), `CONTACTS.md`, `JUDGE_SHEET.md`, `POST_HACKATHON_CONTACTS.md`
 
 ---
 
@@ -32,6 +33,8 @@ Root files: `RUBRIC.md` (judging), `LIFECYCLE_RUBRIC.md` (lifecycle completeness
 | What deep research exists for a specific project? | `ideas/<pillar>/<project>/RESEARCH.md` — links to the pillar repo |
 | What outreach email was sent about topic X? | `outreach/emails/<pillar>/<contact-slug>.md` |
 | What background research backed that email? | `outreach/questions/<pillar>/<contact-slug>.md` |
+| Has an SME Output Review been planned or held? | [`output-reviews/SEVEN_PILLAR_OUTPUT_REVIEW_PLAN.md`](output-reviews/SEVEN_PILLAR_OUTPUT_REVIEW_PLAN.md) |
+| Who are the post-hackathon pillar contacts? | [`POST_HACKATHON_CONTACTS.md`](POST_HACKATHON_CONTACTS.md) |
 | How does the lifecycle evaluation pipeline work? | `skills/INNOVATION_LIFECYCLE/SKILL.md` |
 | What is the survivability rubric? | `ideas/IMPLEMENTATION_REALITY_RUBRIC.md` |
 | What is the Claude Community Richmond strategy / flywheel? | `research/claude-community-richmond-strategic-blueprint.md` |

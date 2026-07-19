@@ -34,6 +34,10 @@ Root files: `RUBRIC.md` (judging), `LIFECYCLE_RUBRIC.md` (lifecycle completeness
 | What outreach email was sent about topic X? | `outreach/emails/<pillar>/<contact-slug>.md` |
 | What background research backed that email? | `outreach/questions/<pillar>/<contact-slug>.md` |
 | Has an SME Output Review been planned or held? | [`output-reviews/SEVEN_PILLAR_OUTPUT_REVIEW_PLAN.md`](output-reviews/SEVEN_PILLAR_OUTPUT_REVIEW_PLAN.md) |
+| What's the per-pillar Output Review follow-up package (pre-read for SMEs)? | [`output-reviews/<pillar>/WORKING_DOCUMENT.md`](output-reviews/) |
+| What grants/funding could continue promising work? | [`output-reviews/FUNDING_LANDSCAPE.md`](output-reviews/FUNDING_LANDSCAPE.md) |
+| What's the cross-pillar synthesis + 30/60/90 plan? | [`output-reviews/EXECUTIVE_SUMMARY.md`](output-reviews/EXECUTIVE_SUMMARY.md) |
+| What SME invite/follow-up/handoff emails can I reuse? | [`output-reviews/EMAIL_TEMPLATES.md`](output-reviews/EMAIL_TEMPLATES.md) |
 | Who are the post-hackathon pillar contacts? | [`POST_HACKATHON_CONTACTS.md`](POST_HACKATHON_CONTACTS.md) |
 | How does the lifecycle evaluation pipeline work? | `skills/INNOVATION_LIFECYCLE/SKILL.md` |
 | What is the survivability rubric? | `ideas/IMPLEMENTATION_REALITY_RUBRIC.md` |

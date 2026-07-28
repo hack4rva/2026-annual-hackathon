@@ -64,6 +64,12 @@ Browse `outreach/` for follow-up communications with subject matter experts:
 
 See [`output-reviews/SEVEN_PILLAR_OUTPUT_REVIEW_PLAN.md`](output-reviews/SEVEN_PILLAR_OUTPUT_REVIEW_PLAN.md) for the plan to convene a one-hour SME Output Review per pillar (invite lists, focus outputs, agenda, verification flags). No review meetings have been scheduled or held yet; post-meeting notes will land under `output-reviews/<pillar-slug>/`.
 
+Each pillar also has a full follow-up package to attach to the invitation:
+- **`output-reviews/<pillar-slug>/WORKING_DOCUMENT.md`** — per-pillar pre-read: outputs inventory, strengths/weaknesses, what's worth preserving, continuation paths, funding, next steps, and SME questions.
+- **[`output-reviews/FUNDING_LANDSCAPE.md`](output-reviews/FUNDING_LANDSCAPE.md)** — web-verified grant/capacity opportunities.
+- **[`output-reviews/EMAIL_TEMPLATES.md`](output-reviews/EMAIL_TEMPLATES.md)** — reusable invite, follow-up, and handoff emails.
+- **[`output-reviews/EXECUTIVE_SUMMARY.md`](output-reviews/EXECUTIVE_SUMMARY.md)** — cross-pillar synthesis with a 30/60/90-day plan.
+
 Contacts for those meetings: [`POST_HACKATHON_CONTACTS.md`](POST_HACKATHON_CONTACTS.md).
 
 ---

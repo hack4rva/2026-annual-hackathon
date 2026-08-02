@@ -6,6 +6,12 @@ This repository is the one-stop shop for exploring and refining ideas from RVA H
 
 ---
 
+## The Story, Visualized
+
+**[`story/`](story/)** — *48 Hours Was the Easy Part*: an animated, interactive visualization of the full hackathon value chain — experts writing the problem statements, the research engine, the weekend, and the review machine that refuses to throw work away. Open `story/dist/index.html` in Chrome (no install needed) or see [`story/README.md`](story/README.md).
+
+---
+
 ## Explore Ideas
 
 Browse `ideas/<pillar>/` to see what was built and what's being developed further.

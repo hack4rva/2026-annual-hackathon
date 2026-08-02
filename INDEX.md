@@ -12,6 +12,7 @@ outreach/       SME outreach — emails/ for sendable drafts, questions/ for det
 output-reviews/ Post-hackathon SME Output Review plan and (future) meeting notes
 research/       Cross-cutting theory and methodology (not pillar-specific)
 skills/         Pipeline skills for running the lifecycle review and outreach workflow
+story/          Interactive browser visualization of the full hackathon value chain
 ```
 
 Root files: `RUBRIC.md` (judging), `LIFECYCLE_RUBRIC.md` (lifecycle completeness), `PILLARS.md` (MAP pillars), `CONTACTS.md`, `JUDGE_SHEET.md`, `POST_HACKATHON_CONTACTS.md`
@@ -42,6 +43,7 @@ Root files: `RUBRIC.md` (judging), `LIFECYCLE_RUBRIC.md` (lifecycle completeness
 | How does the lifecycle evaluation pipeline work? | `skills/INNOVATION_LIFECYCLE/SKILL.md` |
 | What is the survivability rubric? | `ideas/IMPLEMENTATION_REALITY_RUBRIC.md` |
 | What is the Claude Community Richmond strategy / flywheel? | `research/claude-community-richmond-strategic-blueprint.md` |
+| How do I show the whole hackathon story to a stakeholder? | `story/dist/index.html` (open in Chrome) — see `story/README.md` |
 
 ---
 

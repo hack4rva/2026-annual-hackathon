@@ -1,16 +1,35 @@
 # 48 Hours Was the Easy Part
 
-An animated, interactive visualization — runs in any Chrome browser — that tells the story of RVA Hacks 2026 as a **civic value chain**, not a weekend event.
+An animated, interactive visualization — runs in any Chrome browser — that tells the story of RVA Hacks 2026 as a **civic value chain with seven persistent tracks**, one per pillar, carrying every one of the 74 ideas end to end.
 
 ## The story it tells
 
-The demo tables get the applause, but the weekend was the smallest link in the chain:
+Seven color-coded tracks (one per Mayor's Action Plan pillar) flow left to right through shared gates:
 
-1. **Act I — Experts frame the problems.** The Mayor's Action Plan set seven civic pillars. City staff, nonprofit leaders, and organizers met in breakout sessions and wrote 14 precise problem statements — two per pillar. A research engine then built a dedicated repository per pillar (51–70 deep research reports each, plus Hackbot, an AI assistant) *before the first line of code*.
-2. **Act II — The weekend.** Hackers received the expert-written briefs and the research corpus together. They never faced a blank page. 38 demos shipped in 48 hours at VCU Snead Hall.
-3. **Act III — Nothing is thrown away.** Every demo went through a 10-stage lifecycle review with hard fail flags. A second pipeline generated 35 new ideas from the problem statements themselves. All 73 ideas were scored against Richmond's real tech stack, roundtables ruled 31 SHIP / 17 conditional / 20 KILL, and 33 research-grounded outreach drafts carried the evidence back to the experts who framed the problems — closing the loop.
+1. **Expert Breakouts** — city staff, nonprofit leaders, and residents wrote 14 precise problem statements, two per track.
+2. **Research corpus** — each track got its own GitHub repo (51–70 deep research reports plus Hackbot) *before the first line of code*.
+3. **The Weekend** — 38 demos in 48 hours at VCU Snead Hall, each shown as a card in its track's color, sorted by how implementable it later proved.
+4. **The Second Pipeline** — 36 more ideas generated *from the problem statements* after the event (researched + Blue Ocean ERRC), entering through dashed edges. They never had a demo table — and score higher on average than the demos did.
+5. **The Review Machine** — 10-stage lifecycle review, then 5-dimension implementation-reality scoring against Richmond's verified tech stack. Every idea card reveals its real score and tier.
+6. **The verdict braid** — all 72 roundtable-evaluated ideas braid into SHIP (31) / SHIP WITH CONDITIONS (17) / HOLD (4) / KILL (20) bins, edge-colored by fate. Two demo threads dead-end honestly (one duplicate, one corrupted video).
+7. **Back to the Experts** — 20 research-grounded outreach drafts and 7 SME packages return along the dashed loop to the people who framed the problems.
 
-Every number in the visualization is sourced from this repository (`PILLARS.md`, `ideas/IMPLEMENTATION_REALITY_SYNTHESIS.md`, `roundtables/SUMMARY.md`, `outreach/`, `output-reviews/`), and every node's detail panel cites where its facts live.
+Two overlays expose the machine's subtleties:
+
+- **Hidden bundles** — seven infrastructure bundles connecting ideas across different tracks that independently discovered the same data source or architecture (Socrata contracts, Legistar, GeoHub, zero-server PDF, GRTC GTFS, SMS, CultureWorks).
+- **The five walls** — the city systems (311/AvePoint, OnBase/RAPIDS, EnerGov, B2GNow, DPW fleet GPS) that structurally block 14 ideas, with the named workaround for each.
+
+The story mode also narrates the two most interesting tensions in the data: generated ideas outscoring weekend demos (20.1 vs 14.6 average), and the ideas where the two rubrics flatly disagree (22/25 implementation reality but KILL; 7/25 but SHIP).
+
+## Data provenance
+
+Idea-level records (name, pillar, source, reality score, tier, roundtable verdict, award scores, problem-statement mapping) are generated into `src/ideas-data.json` by `scripts/build-data.mjs`, which parses the parent repo's `ideas/IMPLEMENTATION_REALITY_SYNTHESIS.md`, `roundtables/SUMMARY.md`, and per-project `README.md` files. Bundles, walls, and "why it ships" notes are transcribed from the synthesis. Every node's detail panel cites where its facts live in the repo.
+
+Regenerate after upstream edits with:
+
+```bash
+node scripts/build-data.mjs
+```
 
 ## How to view it
 
@@ -26,9 +45,9 @@ npm run build    # regenerates dist/index.html (single file)
 
 ## How to use it
 
-- **Story mode** (default): press Play, or step through the 13 chapters with the arrow buttons / keyboard arrows. The camera follows the narrative; animated tokens show problem statements flowing down to hackers and demos, verdicts, and evidence flowing back.
-- **Explore mode:** the whole graph comes alive. Click any node to open the real artifacts behind it — all 14 problem statements, the Tier S ideas, the roundtable verdicts, and where each fact lives in the repo.
+- **Story mode** (default): press Play or step through 15 chapters with the arrow buttons / keyboard arrows. The camera follows the narrative; animated tokens travel the edges.
+- **Explore mode:** the whole machine comes alive. Click any node — pillar, problem statement, research repo, gate, idea, verdict bin, bundle, wall — to open its dossier with real scores, verdicts, and repo citations. Filter ideas by source, verdict, or tier; reveal the bundle and wall overlays.
 
 ## Stack
 
-React 19 + [React Flow](https://reactflow.dev) (`@xyflow/react`) with custom nodes and custom edges. Tokens travel along edge paths using SVG `animateMotion`. Layout is hand-placed (a staged pipeline reads better with authored positions than auto-layout), and `vite-plugin-singlefile` inlines everything into one shareable HTML file.
+React 19 + [React Flow](https://reactflow.dev) (`@xyflow/react`) with custom nodes and edges. Tokens travel edge paths via SVG `animateMotion`; the verdict braid flows via animated dashes. The seven-track layout is computed programmatically from the dataset (authored geometry, data-driven contents), and `vite-plugin-singlefile` inlines everything into one shareable HTML file.

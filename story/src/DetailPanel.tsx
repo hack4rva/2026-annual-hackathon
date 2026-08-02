@@ -1,25 +1,25 @@
-import type { StageDef } from './data';
+import type { Panel } from './graph';
 
 type Props = {
-  stage: StageDef;
+  panel: Panel;
   onClose: () => void;
 };
 
-export function DetailPanel({ stage, onClose }: Props) {
+export function DetailPanel({ panel, onClose }: Props) {
   return (
-    <aside className="detail-panel" style={{ ['--accent' as string]: stage.accent }}>
+    <aside className="detail-panel" style={{ ['--accent' as string]: panel.accent }}>
       <button className="detail-close" onClick={onClose} aria-label="Close">
         &#10005;
       </button>
       <div className="detail-head">
-        <span className="detail-icon">{stage.icon}</span>
+        <span className="detail-icon">{panel.icon}</span>
         <div>
-          <h3 className="detail-title">{stage.title}</h3>
-          {stage.stat && <div className="detail-stat">{stage.stat}</div>}
+          <h3 className="detail-title">{panel.title}</h3>
+          {panel.stat && <div className="detail-stat">{panel.stat}</div>}
         </div>
       </div>
 
-      {stage.details.map((section) => (
+      {panel.sections.map((section) => (
         <section key={section.heading} className="detail-section">
           <h4>{section.heading}</h4>
           {section.body && <p>{section.body}</p>}
@@ -33,9 +33,9 @@ export function DetailPanel({ stage, onClose }: Props) {
         </section>
       ))}
 
-      {stage.source && (
+      {panel.source && (
         <div className="detail-source">
-          Source in repo: <code>{stage.source}</code>
+          Source in repo: <code>{panel.source}</code>
         </div>
       )}
     </aside>

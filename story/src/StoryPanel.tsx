@@ -1,4 +1,4 @@
-import { CHAPTERS } from './data';
+import { CHAPTERS } from './chapters';
 
 type Props = {
   chapterIndex: number;

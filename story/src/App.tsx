@@ -12,97 +12,153 @@ import {
 } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 
-import { ACT_COLORS, CHAPTERS, FLOWS, STAGES, type StageDef } from './data';
-import { StageNode } from './StageNode';
+import { STATS } from './data';
+import { EDGES, NODES, nodeSpecById, type NodeSpec, type Panel } from './graph';
+import { CHAPTERS } from './chapters';
+import {
+  BinNode,
+  ColLabelNode,
+  GateNode,
+  HubNode,
+  IdeaNode,
+  LaneBgNode,
+  ProblemNode,
+  StageNode,
+} from './nodes';
 import { TokenEdge } from './TokenEdge';
 import { StoryPanel } from './StoryPanel';
 import { DetailPanel } from './DetailPanel';
+import { FilterBar, type Filters, emptyFilters, ideaMatchesFilters } from './FilterBar';
 
-const CHAPTER_MS = 12000;
+const CHAPTER_MS = 14000;
 
-const nodeTypes: NodeTypes = { stage: StageNode };
+const nodeTypes: NodeTypes = {
+  stage: StageNode,
+  problem: ProblemNode,
+  idea: IdeaNode,
+  gate: GateNode,
+  bin: BinNode,
+  hub: HubNode,
+  laneBg: LaneBgNode,
+  colLabel: ColLabelNode,
+};
 const edgeTypes: EdgeTypes = { token: TokenEdge };
 
-const ACT_LABELS: { id: string; label: string; x: number; y: number; act: 1 | 2 | 3 }[] = [
-  { id: 'act-1', label: 'ACT I \u00b7 EXPERTS FRAME THE PROBLEMS', x: 340, y: -150, act: 1 },
-  { id: 'act-2', label: 'ACT II \u00b7 THE WEEKEND', x: 1580, y: -150, act: 2 },
-  { id: 'act-3', label: 'ACT III \u00b7 NOTHING IS THROWN AWAY', x: 2300, y: -150, act: 3 },
-];
-
-const stageById = new Map(STAGES.map((s) => [s.id, s]));
+const matchesFocus = (tags: string[], focus: string[], ids: string[] | undefined, id: string) => {
+  if (ids?.includes(id)) return true;
+  return focus.some((expr) => expr.split('+').every((t) => tags.includes(t)));
+};
 
 function Diagram() {
   const [mode, setMode] = useState<'story' | 'explore'>('story');
   const [chapterIndex, setChapterIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
-  const [selected, setSelected] = useState<StageDef | null>(null);
+  const [selected, setSelected] = useState<Panel | null>(null);
+  const [filters, setFilters] = useState<Filters>(emptyFilters);
+  const [exploreOverlay, setExploreOverlay] = useState<'none' | 'bundles' | 'walls'>('none');
   const { fitView } = useReactFlow();
 
   const chapter = CHAPTERS[chapterIndex];
   const storyMode = mode === 'story';
-  const focusNodes = useMemo(() => new Set(storyMode ? chapter.focusNodes : []), [storyMode, chapter]);
-  const focusEdges = useMemo(() => new Set(storyMode ? chapter.focusEdges : []), [storyMode, chapter]);
-  const hasFocus = focusNodes.size > 0;
+  const overlay = storyMode ? (chapter.overlay ?? 'none') : exploreOverlay;
+  const revealed = !storyMode || Boolean(chapter.reveal);
+  const filtering = !storyMode && (filters.source.size > 0 || filters.verdict.size > 0 || filters.tier.size > 0);
 
-  const nodes: Node[] = useMemo(() => {
-    const stageNodes: Node[] = STAGES.map((stage) => ({
-      id: stage.id,
-      type: 'stage',
-      position: { x: stage.x, y: stage.y },
-      draggable: false,
-      data: {
-        stage,
-        dimmed: storyMode && hasFocus && !focusNodes.has(stage.id),
-        focused: storyMode && focusNodes.has(stage.id),
-      },
-    }));
-    const labelNodes: Node[] = ACT_LABELS.map((l) => ({
-      id: l.id,
-      type: 'default',
-      position: { x: l.x, y: l.y },
-      draggable: false,
-      selectable: false,
-      className: 'act-label',
-      style: { color: ACT_COLORS[l.act] },
-      data: { label: l.label },
-    }));
-    return [...labelNodes, ...stageNodes];
-  }, [storyMode, hasFocus, focusNodes]);
+  // Which spec is visible/dimmed/focused given mode, chapter, overlay, filters
+  const nodeState = useCallback(
+    (spec: NodeSpec) => {
+      if (spec.overlay && spec.overlay !== overlay) return { hidden: true, dimmed: false, focused: false };
+      if (storyMode) {
+        const hasFocus = chapter.nodeFocus.length > 0 || (chapter.nodeIds?.length ?? 0) > 0;
+        const inFocus = hasFocus && matchesFocus(spec.tags, chapter.nodeFocus, chapter.nodeIds, spec.id);
+        return { hidden: false, dimmed: hasFocus && !inFocus, focused: inFocus };
+      }
+      if (filtering && spec.kind === 'idea') {
+        const ok = ideaMatchesFilters(spec.idea!, filters);
+        return { hidden: false, dimmed: !ok, focused: ok };
+      }
+      return { hidden: false, dimmed: false, focused: false };
+    },
+    [storyMode, chapter, overlay, filtering, filters],
+  );
+
+  const nodes: Node[] = useMemo(
+    () =>
+      NODES.filter((spec) => !(spec.overlay && spec.overlay !== overlay)).map((spec) => {
+        const st = nodeState(spec);
+        return {
+          id: spec.id,
+          type: spec.kind,
+          position: { x: spec.x, y: spec.y },
+          draggable: false,
+          selectable: spec.kind !== 'laneBg' && spec.kind !== 'colLabel',
+          focusable: false,
+          zIndex: spec.kind === 'laneBg' ? -20 : spec.kind === 'gate' ? -10 : spec.kind === 'hub' ? 30 : 0,
+          data: { spec, dimmed: st.dimmed, focused: st.focused, revealed },
+        };
+      }),
+    [nodeState, overlay, revealed],
+  );
 
   const edges: Edge[] = useMemo(
     () =>
-      FLOWS.map((flow) => {
-        const active = storyMode ? focusEdges.has(flow.id) : true;
-        const accent = stageById.get(flow.target)?.accent ?? '#94a3b8';
+      EDGES.filter((e) => !(e.overlay && e.overlay !== overlay)).map((e) => {
+        let active: boolean;
+        let dimmed: boolean;
+        if (storyMode) {
+          const hasFocus = chapter.edgeFocus.length > 0 || (chapter.edgeIds?.length ?? 0) > 0;
+          active = hasFocus && matchesFocus(e.tags, chapter.edgeFocus, chapter.edgeIds, e.id);
+          dimmed = hasFocus && !active;
+        } else if (filtering) {
+          const src = nodeSpecById.get(e.source);
+          const tgt = nodeSpecById.get(e.target);
+          const srcOk = src?.kind !== 'idea' || ideaMatchesFilters(src.idea!, filters);
+          const tgtOk = tgt?.kind !== 'idea' || ideaMatchesFilters(tgt.idea!, filters);
+          const touchesIdea = src?.kind === 'idea' || tgt?.kind === 'idea';
+          active = touchesIdea && srcOk && tgtOk;
+          dimmed = !active;
+        } else {
+          // explore, no filter: everything gently alive
+          active = e.overlay ? e.overlay === overlay : true;
+          dimmed = false;
+        }
         return {
-          id: flow.id,
-          source: flow.source,
-          target: flow.target,
-          sourceHandle: flow.loop ? 'out-bottom' : 'out',
-          targetHandle: flow.loop ? 'in-bottom' : 'in',
+          id: e.id,
+          source: e.source,
+          target: e.target,
+          sourceHandle: e.sourceHandle ?? 'out',
+          targetHandle: e.targetHandle ?? 'in',
           type: 'token',
           data: {
-            tokens: flow.tokens,
-            duration: flow.duration ?? 4,
-            accent,
+            mode: e.mode,
+            tokens: e.tokens,
+            duration: e.duration,
+            accent: e.accent,
             active,
-            dimmed: storyMode && hasFocus && !focusEdges.has(flow.id),
-            loop: flow.loop,
+            dimmed,
+            dashed: e.dashed,
+            loop: e.loop,
           },
         };
       }),
-    [storyMode, hasFocus, focusEdges],
+    [storyMode, chapter, overlay, filtering, filters],
   );
 
   // Camera follows the story.
   useEffect(() => {
     if (!storyMode) return;
-    const target = hasFocus ? { nodes: chapter.focusNodes.map((id) => ({ id })) } : {};
+    const focusIds = NODES.filter(
+      (spec) =>
+        !(spec.overlay && spec.overlay !== (chapter.overlay ?? 'none')) &&
+        spec.kind !== 'laneBg' &&
+        matchesFocus(spec.tags, chapter.nodeFocus, chapter.nodeIds, spec.id),
+    ).map((s) => ({ id: s.id }));
+    const target = focusIds.length > 0 && !chapter.zoomOut ? { nodes: focusIds } : {};
     const t = setTimeout(() => {
-      fitView({ ...target, duration: 1000, padding: hasFocus ? 0.35 : 0.12, maxZoom: 1.05 });
+      fitView({ ...target, duration: 1100, padding: focusIds.length > 0 && !chapter.zoomOut ? 0.25 : 0.06, maxZoom: 1.1 });
     }, 60);
     return () => clearTimeout(t);
-  }, [storyMode, chapter, hasFocus, fitView]);
+  }, [storyMode, chapter, fitView]);
 
   // Auto-advance while playing.
   useEffect(() => {
@@ -137,12 +193,14 @@ function Diagram() {
   const enterExplore = useCallback(() => {
     setMode('explore');
     setPlaying(false);
-    fitView({ duration: 800, padding: 0.1 });
+    fitView({ duration: 900, padding: 0.04 });
   }, [fitView]);
 
   const enterStory = useCallback(() => {
     setMode('story');
     setSelected(null);
+    setExploreOverlay('none');
+    setFilters(emptyFilters);
   }, []);
 
   return (
@@ -150,7 +208,9 @@ function Diagram() {
       <header className="app-header">
         <div>
           <h1>48 Hours Was the Easy Part</h1>
-          <p>How RVA Hacks 2026 turned a weekend into a civic value chain</p>
+          <p>
+            {`7 tracks \u00b7 14 expert briefs \u00b7 ${STATS.demos} demos \u00b7 ${STATS.total} ideas \u00b7 ${STATS.ship} SHIP \u00b7 ${STATS.kill} KILL \u2014 RVA Hacks 2026, end to end`}
+          </p>
         </div>
         <div className="mode-toggle">
           <button className={`btn ${storyMode ? 'btn-primary' : ''}`} onClick={enterStory}>
@@ -168,20 +228,28 @@ function Diagram() {
         nodeTypes={nodeTypes}
         edgeTypes={edgeTypes}
         onNodeClick={(_, node) => {
-          const stage = stageById.get(node.id);
-          if (stage) setSelected(stage);
+          const spec = nodeSpecById.get(node.id);
+          if (spec?.panel) setSelected(spec.panel);
         }}
         onPaneClick={() => setSelected(null)}
         fitView
-        minZoom={0.15}
+        fitViewOptions={{ padding: 0.06 }}
+        minZoom={0.08}
         maxZoom={2}
         nodesConnectable={false}
         elementsSelectable
       >
-        <Background variant={BackgroundVariant.Dots} gap={28} size={1.5} color="#1e293b" />
+        <Background variant={BackgroundVariant.Dots} gap={32} size={1.5} color="#1a2438" />
       </ReactFlow>
 
-      {!storyMode && <div className="explore-hint">Click any node to open the real artifacts behind it.</div>}
+      {!storyMode && (
+        <FilterBar
+          filters={filters}
+          onChange={setFilters}
+          overlay={exploreOverlay}
+          onOverlay={setExploreOverlay}
+        />
+      )}
 
       {storyMode && (
         <StoryPanel
@@ -196,7 +264,7 @@ function Diagram() {
         />
       )}
 
-      {selected && <DetailPanel stage={selected} onClose={() => setSelected(null)} />}
+      {selected && <DetailPanel panel={selected} onClose={() => setSelected(null)} />}
     </div>
   );
 }

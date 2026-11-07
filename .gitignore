@@ -1,0 +1,10 @@
+.env
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+.cursor/
+# Ignore demo videos
+ideas/**/*.mp4
+ideas/**/*.mov
